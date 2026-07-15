@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ user.username }}!</h1>
+
+    <div class="profile-row"><strong>Username:</strong> {{ user.username }}</div>
+    <div class="profile-row"><strong>Email:</strong> {{ user.email }}</div>
+
+    <a class="logout-link" href="/logout">Logout →</a>
+{% endblock %}
