@@ -24,10 +24,11 @@ app.config["JWT_REFRESH_TOKEN_EXPIRES"] = timedelta(days=30)
 
 db.init_app(app)
 jwt = JWTManager(app)
+with app.app_context():
+    db.create_all()
 
 registration_route(app)
 
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
+    
     app.run(debug=True)
